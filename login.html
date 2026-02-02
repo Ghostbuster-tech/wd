@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BrewPoint Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="login-page">
+  <div class="modal-box">
+    <h3>Welcome to BrewPoint ☕</h3>
+    <p class="muted">Anonymous login. Pick a username.</p>
+    <input id="usernameInput" placeholder="campusghost">
+    <button id="loginBtn" class="primary">Enter</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+const loginBtn = document.getElementById("loginBtn");
+const usernameInput = document.getElementById("usernameInput");
+
+loginBtn.onclick = () => {
+  const username = usernameInput.value.trim();
+  if(!username) return alert("Please enter a username!");
+  localStorage.setItem("brew_user", username);
+  if(!localStorage.getItem("brew_points")) localStorage.setItem("brew_points","0");
+  window.location.href = "index.html";
+};
+</script>
+</body>
+</html>

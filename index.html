@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BrewPoint Home</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">☕ BrewPoint</div>
+
+  <nav class="nav-buttons">
+    <button class="nav-btn active" data-tab="feed">Feed</button>
+    <button class="nav-btn" data-tab="heatmap">Heat Map</button>
+    <button class="nav-btn" data-tab="rewards">Rewards</button>
+  </nav>
+
+  <div class="actions">
+    <span id="userBadge"></span>
+    <button id="themeToggle">🌙</button>
+    <button id="logoutBtn">Logout</button>
+    <button id="newTeaBtn" class="primary">Spill Tea</button>
+  </div>
+</header>
+
+<main>
+  <section id="feed" class="tab active">
+    <div class="filters">
+      <select id="categoryFilter">
+        <option value="all">All</option>
+        <option>Canteen</option>
+        <option>Academics</option>
+        <option>Hostel</option>
+        <option>Facilities</option>
+        <option>Events</option>
+      </select>
+      <select id="sortFilter">
+        <option value="hot">🔥 Hottest</option>
+        <option value="new">🆕 Newest</option>
+      </select>
+    </div>
+    <div id="teaFeed" class="feed"></div>
+  </section>
+
+  <section id="heatmap" class="tab">
+    <h2>Campus Heat Map</h2>
+    <div id="heatMapGrid" class="heat-map">📍 Coming Soon...</div>
+  </section>
+
+  <section id="rewards" class="tab">
+    <h2>Brew Rewards</h2>
+    <div class="rewards" id="rewardsList">
+      <div class="reward" data-points="50">☕ Free Chai — 50 pts <button class="redeem-btn">Redeem</button></div>
+      <div class="reward" data-points="100">🍪 Snack Discount — 100 pts <button class="redeem-btn">Redeem</button></div>
+      <div class="reward locked" data-points="1000">🏆 Cafeteria Pass — 1000 pts <button class="redeem-btn">Redeem</button></div>
+    </div>
+  </section>
+</main>
+
+<div id="qrModal" class="modal hidden">
+  <div class="modal-box">
+    <h3>Redeem Your Reward 🎁</h3>
+    <div id="qrCode"></div>
+    <button id="closeQR">Close</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrious/dist/qrious.min.js"></script>
+<script src="app.js"></script>
+<script>
+if(!localStorage.getItem("brew_user")) window.location.href="login.html";
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Post Gossip</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="modal-box">
+  <h3>Spill the Tea ☕</h3>
+  <textarea id="teaText" placeholder="What's happening on campus?"></textarea>
+  <select id="teaCategory">
+    <option>Canteen</option>
+    <option>Academics</option>
+    <option>Hostel</option>
+    <option>Facilities</option>
+    <option>Events</option>
+  </select>
+  <button id="postTea" class="primary">Post</button>
+</div>
+
+<div id="toast"></div>
+
+<script src="app.js"></script>
+<script>
+let currentUser = localStorage.getItem("brew_user");
+if(!currentUser) window.location.href="login.html";
+
+document.getElementById("postTea").onclick = () => {
+    const text = document.getElementById("teaText").value.trim();
+    const category = document.getElementById("teaCategory").value;
+    if(!text) { alert("Write something first!"); return; }
+
+    let teas = JSON.parse(localStorage.getItem("teas")) || [];
+    let points = parseInt(localStorage.getItem("brew_points")) || 0;
+
+    teas.push({
+        id: Date.now(),
+        text: text,
+        category: category,
+        score: 1,
+        user: currentUser
+    });
+
+    points++;
+    localStorage.setItem("teas", JSON.stringify(teas));
+    localStorage.setItem("brew_points", points);
+
+    // Redirect to home after post
+    window.location.href = "index.html";
+};
+</script>
+</body>
+</html>
